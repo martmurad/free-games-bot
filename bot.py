@@ -26,9 +26,13 @@ def caption(o, reminder=False):
              f"🕹 المنصة: {html.escape(o['platforms'])}"]
     if o.get("worth") not in (None, "", "N/A"):
         lines.append(f"💰 السعر الأصلي: <s>{html.escape(o['worth'])}</s> ← مجاناً")
+    else:
+        lines.append("💰 السعر الأصلي: غير متوفر من المصدر")
     if end:
         local = end + timedelta(hours=3)
         lines.append(f"⏳ ينتهي: {local:%Y/%m/%d - %H:%M} (بتوقيت بغداد)")
+    else:
+        lines.append("⏳ ينتهي: غير محدد، لحّگ عليه بسرعة")
     lines += ["", "⚠️ قد ينتهي العرض مبكراً أو لا يتوفر في بعض الدول.",
               "المصدر: GamerPower.com", "", "#ألعاب_مجانية"]
     return "\n".join(lines)
